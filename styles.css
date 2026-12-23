@@ -206,3 +206,14 @@ h1, h2, h3 { margin: 0; }
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* Mobile browser safe area and constrained bottom actions (Instagram / Chrome). */
+@media (max-width: 720px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .mobile-bar { box-sizing: border-box; width: auto; max-width: calc(100% - 24px); bottom: max(12px, env(safe-area-inset-bottom, 0px)); min-width: 0; }
+  .mobile-bar .btn { box-sizing: border-box; flex: 1 1 0; min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: center; padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 360px) {
+  .mobile-bar { left: 8px; right: 8px; max-width: calc(100% - 16px); gap: 6px; }
+  .mobile-bar .btn { font-size: 12px; }
+}
